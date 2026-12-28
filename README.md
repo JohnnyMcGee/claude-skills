@@ -54,9 +54,15 @@ Run by `process run` with the full brief as `/next-work <profile> [--fixtures <d
 
 ### open-pr
 
-Opens a pull request and drives it to a human-reviewable state: resolves merge conflicts, gets the checks green (or excuses a failure with named evidence), then waits for AI reviewers, triages each comment as valid / invalid / out-of-scope, and lands the valid fixes as atomic commits before resolving every thread. It never replies to human reviewers, never makes out-of-scope changes, and never merges — it just clears the automated gates. Hands off naturally from `atomic-commits`.
+Opens a pull request and drives it to a human-reviewable state: resolves merge conflicts, gets the checks green (or excuses a failure with named evidence), then waits for AI reviewers, triages each comment as valid / invalid / not worth it / out-of-scope, and lands the valid fixes as atomic commits before resolving every thread. It never replies to human reviewers, never makes out-of-scope changes, and never merges — it just clears the automated gates. Hands off naturally from `atomic-commits`.
 
 Invoke with `/open-pr [base branch]`, or let an agent reach it by name (AFK workers use it in their pr phase).
+
+### protect-scope
+
+Draws a hard line around a project, ticket, spec or diff, then cuts what's past it. It drafts a short scope block (Problem, Done when, Not doing) for you to correct, proposes cuts, merges and simpler approaches as one list, and applies only what you approve. The block goes at the top of the spec or ticket, where later agents check their work against it. Uses the rules in `worse-is-better`.
+
+Invoke with `/protect-scope [ticket, spec, project or branch]`.
 
 ### sweep-calendar
 
@@ -99,6 +105,12 @@ Run by `process run` as `/sweep-slack <profile> [--delta] [--fixtures <dir>]`.
 The triage step of process. `process triage plan` applies every rule deterministically: it dedupes the same ask across sources, decides what needs me, sets autonomy and urgency, and never proposes a merge, an approving review, a prod action or declining a meeting with external guests or my manager. The first run also clears Linear notifications older than 7 days. Claude then writes the drafts (review comments, PR fixes and replies, Slack and email replies, RSVPs) and does the silent actions: it marks processed Linear notifications read, creates tickets for Slack asks and meeting action items after checking none exists, and labels and archives Gmail noise. Then `process triage commit` validates everything against the shared schema before it writes the queue and the handled-item ledger. An item that changes after it was handled comes back as a new version.
 
 Run by `process run` as `/triage <profile> [--dry-run]`.
+
+### worse-is-better
+
+The rules an agent uses to do less: work is out unless a "Done when" outcome fails without it or it prevents a concrete, likely harm. Security, data loss and breaking what works are never traded away, but a claimed bug must be reproduced locally before it earns a change. It also compares versions of a change by complexity and size, scored with [`lizard`](https://github.com/terryyin/lizard) through `uvx`.
+
+Agents load it themselves, and `open-pr`, the `afk` implement and critique phases, and `protect-scope` call it.
 
 ## Installation
 
