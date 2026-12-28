@@ -18,6 +18,6 @@ The repo's reviewers, from `reviewers` in `docs/agents/afk.md`:
 Then end the round:
 
 - If you fixed anything, run `afk report done "round: <the fixes, in a line>"`. afk sends this prompt again, so the fixes get critiqued too. Don't start the next round yourself.
-- If nothing needed fixing, the critique is finished: run `afk report done "<one-line summary, with the rejected findings of every round counted and any skipped reviewer named>"`.
+- If nothing needed fixing, the critique is finished: run `afk report done "<one-line summary, with the rejected findings of every round counted, and any skipped reviewer and any claim that could not be tested locally named>"`.
 
 If you can't proceed, run `afk report blocked "<why>"`; if you need a decision, run `afk report question "<question>"`.
