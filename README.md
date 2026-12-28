@@ -118,10 +118,10 @@ Copy the skill folders into your skills directory:
 
 ```bash
 # Personal (all projects)
-cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage ~/.claude/skills/
+cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process protect-scope sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage worse-is-better ~/.claude/skills/
 
 # Or per-project
-cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage <project>/.claude/skills/
+cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process protect-scope sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage worse-is-better <project>/.claude/skills/
 ```
 
 Each skill is a folder containing a `SKILL.md` (plus any supporting files) — see the [skills documentation](https://code.claude.com/docs/en/skills) for details.
