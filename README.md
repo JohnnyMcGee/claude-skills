@@ -54,9 +54,15 @@ Run by `process run` with the full brief as `/next-work <profile> [--fixtures <d
 
 ### open-pr
 
-Opens a pull request and drives it to a human-reviewable state: resolves merge conflicts, gets the checks green (or excuses a failure with named evidence), then waits for AI reviewers, triages each comment as valid / invalid / out-of-scope, and lands the valid fixes as atomic commits before resolving every thread. It never replies to human reviewers, never makes out-of-scope changes, and never merges — it just clears the automated gates. Hands off naturally from `atomic-commits`.
+Opens a pull request and drives it to a human-reviewable state: resolves merge conflicts, gets the checks green (or excuses a failure with named evidence), then waits for AI reviewers, triages each comment as valid / invalid / not worth it / out-of-scope, and lands the valid fixes as atomic commits before resolving every thread. It never replies to human reviewers, never makes out-of-scope changes, and never merges — it just clears the automated gates. Hands off naturally from `atomic-commits`.
 
 Invoke with `/open-pr [base branch]`, or let an agent reach it by name (AFK workers use it in their pr phase).
+
+### protect-scope
+
+Draws a hard line around a project, ticket, spec or diff, then cuts what's past it. It drafts a short scope block (Problem, Done when, Not doing) for you to correct, proposes cuts, merges and simpler approaches as one list, and applies only what you approve. The block goes at the top of the spec or ticket, where later agents check their work against it. Uses the rules in `worse-is-better`.
+
+Invoke with `/protect-scope [ticket, spec, project or branch]`.
 
 ### sweep-calendar
 
@@ -100,16 +106,22 @@ The triage step of process. `process triage plan` applies every rule determinist
 
 Run by `process run` as `/triage <profile> [--dry-run]`.
 
+### worse-is-better
+
+The rules an agent uses to do less: work is out unless a "Done when" outcome fails without it or it prevents a concrete, likely harm. Security, data loss and breaking what works are never traded away, but a claimed bug must be reproduced locally before it earns a change. It also compares versions of a change by complexity and size, scored with [`lizard`](https://github.com/terryyin/lizard) through `uvx`.
+
+Agents load it themselves, and `open-pr`, the `afk` implement and critique phases, and `protect-scope` call it.
+
 ## Installation
 
 Copy the skill folders into your skills directory:
 
 ```bash
 # Personal (all projects)
-cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage ~/.claude/skills/
+cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process protect-scope sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage worse-is-better ~/.claude/skills/
 
 # Or per-project
-cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage <project>/.claude/skills/
+cp -r afk afk-setup atomic-commits brief dossier execute next-work open-pr process protect-scope sweep-calendar sweep-github sweep-gmail sweep-linear sweep-meetings sweep-slack triage worse-is-better <project>/.claude/skills/
 ```
 
 Each skill is a folder containing a `SKILL.md` (plus any supporting files) — see the [skills documentation](https://code.claude.com/docs/en/skills) for details.
