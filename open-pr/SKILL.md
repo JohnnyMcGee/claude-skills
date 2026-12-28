@@ -126,17 +126,18 @@ Absent all three it is yours to fix. Cap at **3 fix attempts** per check; then s
 
 AI reviewers do not share your context. They can be wrong about the requirements, wrong about how the code works, or — on a weak model — simply hallucinating. Judge every comment against the code in front of you, not against the reviewer's confidence.
 
-Sort each into exactly one bucket:
+Call the Skill tool with `worse-is-better`: its necessity test and repro rule decide what is worth fixing. Sort each into exactly one bucket:
 
 | Bucket | Action |
 |---|---|
-| **Valid, in scope** | Fix it. |
+| **Valid, in scope** | It passes the necessity test, and any claimed bug has a repro. Fix it. |
 | **Invalid** | No change. It is wrong about the code, wrong about the requirements, or invented. |
+| **Valid, not worth it** | No change. True of this PR's code, but it fails the necessity test, or the claimed bug could not be reproduced. |
 | **Valid, out of scope** | No change. Real, but not something this PR touches. |
 
 Each fix is its **own atomic commit** with a descriptive Conventional Commits message. Commit as you go, but **push in one batch** once the backlog is empty — every comment received has been fixed, refuted, or deferred. Pushing per-commit triggers a CI run and a bot re-review per fix, all racing each other, and never converges.
 
-After the push, reply to each thread with **exactly one sentence**, citing the commit sha where there is one, and **resolve all three buckets**. An unresolved thread is a gate; leaving a hallucinated one open defeats the point of the run. Your one-sentence replies are the audit trail — a human can reopen anything they disagree with.
+After the push, reply to each thread with **exactly one sentence**, citing the commit sha where there is one, and **resolve all four buckets**. An unresolved thread is a gate; leaving a hallucinated one open defeats the point of the run. Your one-sentence replies are the audit trail — a human can reopen anything they disagree with.
 
 ```bash
 # Reply to a review comment (inline thread)
@@ -171,7 +172,7 @@ Report to whoever invoked you — the user, or the calling agent as your final o
 
 - PR URL and whether it carries the `Ready for Review` label.
 - Checks: `N passed`, plus any excused failure **with its evidence**.
-- Triage: a count per bucket, with the invalid and out-of-scope ones listed one line each so the human can spot a bad call.
+- Triage: a count per bucket, with everything left unfixed listed one line each so the human can spot a bad call. Claims that could not be tested locally go first, with the limitation.
 - Human activity, if any ("2 comments from a human reviewer — untouched").
 
-List deferred out-of-scope items. Never file issues for them unprompted: a user gets an offer to file them; a calling agent just gets the list.
+List deferred out-of-scope and not-worth-it items. Never file issues for them unprompted: a user gets an offer to file them; a calling agent just gets the list.
